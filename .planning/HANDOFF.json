@@ -1,0 +1,39 @@
+{
+  "version": "1.0",
+  "timestamp": "2026-04-14T17:51:38.269Z",
+  "phase": "1",
+  "phase_name": "Foundation",
+  "phase_dir": ".planning/phases/01-foundation",
+  "plan": null,
+  "task": null,
+  "total_tasks": 5,
+  "status": "paused",
+  "completed_tasks": [
+    {"id": "setup", "name": "Project initialized with GSD (PROJECT.md, config.json, REQUIREMENTS.md, ROADMAP.md, STATE.md)", "status": "done", "commit": "6e2497b"},
+    {"id": "research", "name": "4 parallel researchers + synthesizer (STACK, FEATURES, ARCHITECTURE, PITFALLS, SUMMARY)", "status": "done", "commit": "2c2ecbc"},
+    {"id": "context", "name": "discuss-phase 1: Datenmodell, Glass-Styling, Ordnerstruktur decisions captured in 01-CONTEXT.md", "status": "done", "commit": "3bbebec"},
+    {"id": "plan-01-01", "name": "01-01-PLAN.md: Vite scaffold, Tailwind, folder structure, glass.css", "status": "done", "commit": "e2f1f3a"},
+    {"id": "plan-01-02", "name": "01-02-PLAN.md: Types, restaurant data, AppContext, useRankings, Leaflet icon fix", "status": "done", "commit": "e2f1f3a"}
+  ],
+  "remaining_tasks": [
+    {"id": "execute-phase-1", "name": "Execute Phase 1 plans (01-01 then 01-02)", "status": "not_started"},
+    {"id": "plan-phase-2", "name": "Plan Phase 2: Map Feature", "status": "not_started"},
+    {"id": "execute-phase-2", "name": "Execute Phase 2: Leaflet map, markers, polyline, restaurant list", "status": "not_started"},
+    {"id": "plan-phase-3", "name": "Plan Phase 3: Ranking Feature", "status": "not_started"},
+    {"id": "execute-phase-3", "name": "Execute Phase 3: dnd-kit tier board", "status": "not_started"},
+    {"id": "plan-phase-4", "name": "Plan Phase 4: App Shell & Polish", "status": "not_started"},
+    {"id": "execute-phase-4", "name": "Execute Phase 4: Tab nav, glassmorphism, deployment", "status": "not_started"}
+  ],
+  "blockers": [],
+  "human_actions_pending": [],
+  "decisions": [
+    {"decision": "UserRankings uses arrays per tier: { S: string[], ..., unranked: string[] }", "rationale": "User preferred original interface over flat map", "phase": "1"},
+    {"decision": "Glass styles in src/styles/glass.css with @apply directives", "rationale": "Centralized maintenance, single place to change blur/opacity", "phase": "1"},
+    {"decision": "Full folder structure created in Phase 1 (all component subdirs)", "rationale": "User preferred complete structure immediately", "phase": "1"},
+    {"decision": "Leaflet via react-leaflet v4, dnd-kit for drag & drop", "rationale": "No API key needed, React 18 compatible, active maintenance", "phase": "project"},
+    {"decision": "LocalStorage only, no backend", "rationale": "Personal hobby project", "phase": "project"}
+  ],
+  "uncommitted_files": [],
+  "next_action": "Run /gsd-execute-phase 1 in a fresh session to scaffold the Vite project and implement all foundation code",
+  "context_notes": "All planning for Phase 1 is complete and plan-checker passed. Plans are detailed enough for executor to proceed without questions. Rate limit was hit mid-session but work was recovered. Context window reached 80% — pausing cleanly before execution."
+}
