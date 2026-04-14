@@ -1,0 +1,15 @@
+/* src/styles/glass.css */
+/* Glass morphism custom classes — per D-05, D-06 */
+/* Imported globally in main.tsx (plan 01-02) */
+
+.glass-card {
+  @apply bg-white/15 backdrop-blur-md border border-white/20 rounded-xl shadow-lg;
+  /* Safari requires -webkit-backdrop-filter (Pitfall 7).
+     Tailwind's backdrop-blur-* utilities generate both prefixed and unprefixed
+     versions automatically, so no manual -webkit- prefix is needed here. */
+}
+
+.glass-nav {
+  @apply bg-white/10 backdrop-blur-md border-b border-white/20 shadow-md;
+  /* Used for the fixed top tab navigation bar (Phase 4). */
+}
