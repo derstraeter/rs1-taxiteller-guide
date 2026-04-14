@@ -56,15 +56,15 @@ All text is white or white-opacity on the dark glassmorphism background. No dark
 | Role | Size | Weight | Line Height | Tailwind Class |
 |------|------|--------|-------------|----------------|
 | Body | 14px | 400 (normal) | 1.5 | `text-sm font-normal leading-normal` |
-| Label | 12px | 500 (medium) | 1.4 | `text-xs font-medium leading-snug` |
+| Label | 12px | 400 (normal) | 1.4 | `text-xs font-normal leading-snug` |
 | Heading | 16px | 600 (semibold) | 1.25 | `text-base font-semibold leading-tight` |
-| Display | 20px | 700 (bold) | 1.2 | `text-xl font-bold leading-tight` |
+| Display | 20px | 600 (semibold) | 1.2 | `text-xl font-semibold leading-tight` |
 
 Usage mapping:
-- **Display (20px/700):** Sidebar panel header ("Restaurants")
+- **Display (20px/600):** Sidebar panel header ("Restaurants")
 - **Heading (16px/600):** Restaurant name in sidebar list items and popup
 - **Body (14px/400):** Address, review snippet, rating text in popup and list items
-- **Label (12px/500):** City tag, Taxiteller badge text, star count label
+- **Label (12px/400):** City tag, Taxiteller badge text, star count label
 
 Text colors:
 - Primary text: `text-white` — restaurant names, headings
@@ -182,7 +182,7 @@ List section: `flex-1 overflow-y-auto`
 
 ### Taxiteller Badge
 - Shown when `hasTaxitellerMention: true`
-- `<span className="ml-auto flex-none text-xs font-medium px-2 py-0.5 rounded-full bg-[#38D9A9]/20 text-[#38D9A9] border border-[#38D9A9]/40">`
+- `<span className="ml-auto flex-none text-xs font-normal px-2 py-0.5 rounded-full bg-[#38D9A9]/20 text-[#38D9A9] border border-[#38D9A9]/40">`
 - Text: "Taxiteller" (no icon, no emoji)
 
 ### Star Rating Display
