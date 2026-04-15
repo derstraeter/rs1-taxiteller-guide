@@ -43,16 +43,16 @@ Plans:
   1. Opening the app shows a Leaflet map (OSM tiles) with 12 visible markers and the RS1 polyline running West to East
   2. Clicking any marker opens a popup showing name, address, star rating, review snippet, and a Taxiteller badge when applicable
   3. The sidebar lists all 12 restaurants; clicking one entry calls `flyTo` and opens that marker's popup without remounting the map
-  4. On desktop (≥1024px) the map takes 60% width and the list takes 40%; on mobile the map is 50vh and the list scrolls below
-**Plans**: TBD
-
-Plans:
-- [ ] 02-01: Install react-leaflet v4, configure `MapView` as `React.lazy` + `Suspense`, render OSM tile layer, add 12 `Marker` components, draw RS1 `Polyline` (restaurants sorted by longitude)
-- [ ] 02-02: Add `Popup` content (name, address, rating, review snippet, Taxiteller badge), build `RestaurantList` sidebar component, implement `MapController` with `useMap()` + `flyTo`, wire list-click to `AppStateContext` `selectedId`, apply responsive layout classes
+  4. On desktop (>=1024px) the map takes 60% width and the list takes 40%; on mobile the map is 50vh and the list scrolls below
+**Plans**: 2 plans
 **UI hint**: yes
 
+Plans:
+- [ ] 02-01-PLAN.md — Interactive Leaflet map with 12 markers, RS1 polyline, glassmorphism popups, MapController flyTo, responsive 60/40 layout
+- [ ] 02-02-PLAN.md — Restaurant sidebar list with click-to-fly interaction, selected state highlight, keyboard accessibility
+
 ### Phase 3: Ranking Feature
-**Goal**: Users can drag restaurants from an unranked pool into S–F tier rows, reorder within tiers, move between tiers, and have their ranking survive a page reload
+**Goal**: Users can drag restaurants from an unranked pool into S-F tier rows, reorder within tiers, move between tiers, and have their ranking survive a page reload
 **Depends on**: Phase 1
 **Requirements**: RANK-01, RANK-02, RANK-03, RANK-04, RANK-05, RANK-06, RANK-07, RANK-08, RANK-09, RANK-10
 **Success Criteria** (what must be TRUE):
@@ -89,11 +89,11 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/2 | Not started | - |
-| 2. Map Feature | 0/2 | Not started | - |
+| 1. Foundation | 2/2 | Complete | 2026-04-14 |
+| 2. Map Feature | 0/2 | Planning complete | - |
 | 3. Ranking Feature | 0/2 | Not started | - |
 | 4. App Shell & Polish | 0/2 | Not started | - |
