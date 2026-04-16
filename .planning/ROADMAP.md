@@ -66,8 +66,8 @@ Plans:
 **UI hint**: yes
 
 Plans:
-- [ ] 03-01-PLAN.md — TIER_STYLES static constant, RestaurantCard with useSortable, TierRow with SortableContext, UnrankedPool, RankingView with DndContext and sensors
-- [ ] 03-02-PLAN.md — Cross-container drag logic (onDragEnd + resolveContainer), LocalStorage persistence on drop, App.tsx temporary wiring, human verification
+- [x] 03-01-PLAN.md — TIER_STYLES static constant, RestaurantCard with useSortable, TierRow with SortableContext, UnrankedPool, RankingView with DndContext and sensors
+- [x] 03-02-PLAN.md — Cross-container drag logic (onDragEnd + resolveContainer), LocalStorage persistence on drop, App.tsx temporary wiring, human verification
 
 ### Phase 4: App Shell & Polish
 **Goal**: The app is a cohesive single-page experience with tab navigation, glassmorphism visual design, a working map after tab switches, and a passing production build deployable to Vercel or Netlify
