@@ -10,7 +10,7 @@ export function RestaurantList() {
         <h2 className="text-xl font-semibold leading-tight text-white">Restaurants</h2>
       </div>
       {/* Scrollable list body */}
-      <ul className="overflow-y-auto flex-1 divide-y divide-white/10">
+      <ul className="overflow-y-auto flex-1 flex flex-col gap-2 p-3">
         {RESTAURANTS.map(r => (
           <RestaurantListItem key={r.id} restaurant={r} />
         ))}

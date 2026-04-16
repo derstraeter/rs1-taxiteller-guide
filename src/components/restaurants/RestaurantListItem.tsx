@@ -13,11 +13,12 @@ export function RestaurantListItem({ restaurant: r }: RestaurantListItemProps) {
   return (
     <li
       className={[
-        'flex items-center gap-3 px-4 py-3 cursor-pointer transition-colors min-h-[44px]',
-        'hover:bg-white/10',
+        'flex items-center gap-3 px-4 py-3 cursor-pointer min-h-[44px] rounded-xl',
+        'bg-white/10 backdrop-blur-md border border-white/20 shadow-md',
+        'transition-all duration-150',
         isSelected
-          ? 'border-l-[3px] border-[#38D9A9] bg-white/10 pl-[13px]'
-          : 'border-l-[3px] border-transparent',
+          ? 'border-l-[3px] border-[#38D9A9] bg-white/20 pl-[13px] shadow-lg'
+          : 'border-l-[3px] border-white/20 hover:bg-white/15 hover:shadow-lg',
       ].join(' ')}
       onClick={() => selectRestaurant(r.id)}
       onKeyDown={(e) => {
