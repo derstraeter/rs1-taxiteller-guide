@@ -17,7 +17,7 @@ function App() {
           </Suspense>
         </div>
         {/* Sidebar column: scrollable, fills remaining space */}
-        <div className="flex-1 lg:w-[40%] h-full flex flex-col overflow-hidden bg-zinc-800">
+        <div className="flex-1 lg:w-[40%] h-full flex flex-col overflow-hidden bg-[#2e2e2e]">
           <RestaurantList />
         </div>
       </div>
