@@ -49,7 +49,7 @@ Plans:
 
 Plans:
 - [x] 02-01-PLAN.md — Interactive Leaflet map with 12 markers, RS1 polyline, glassmorphism popups, MapController flyTo, responsive 60/40 layout
-- [ ] 02-02-PLAN.md — Restaurant sidebar list with click-to-fly interaction, selected state highlight, keyboard accessibility
+- [x] 02-02-PLAN.md — Restaurant sidebar list with click-to-fly interaction, selected state highlight, keyboard accessibility
 
 ### Phase 3: Ranking Feature
 **Goal**: Users can drag restaurants from an unranked pool into S-F tier rows, reorder within tiers, move between tiers, and have their ranking survive a page reload
