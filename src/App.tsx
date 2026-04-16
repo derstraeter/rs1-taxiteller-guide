@@ -2,6 +2,7 @@
 import React, { Suspense, lazy } from 'react';
 import { AppContextProvider } from '@/context/AppContext';
 import { MapSkeleton } from '@/components/map/MapSkeleton';
+import { RestaurantList } from '@/components/restaurants/RestaurantList';
 
 const MapView = lazy(() => import('@/components/map/MapView'));
 
@@ -17,7 +18,7 @@ function App() {
         </div>
         {/* Sidebar column: scrollable, fills remaining space */}
         <div className="flex-1 lg:w-[40%] h-full flex flex-col overflow-hidden">
-          {/* RestaurantList will be added in Plan 02-02 */}
+          <RestaurantList />
         </div>
       </div>
     </AppContextProvider>
