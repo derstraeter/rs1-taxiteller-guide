@@ -1,6 +1,6 @@
 // src/components/map/MapView.tsx
 import { useRef } from 'react';
-import { MapContainer, TileLayer, Marker, Popup, Polyline } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
 import { RESTAURANTS } from '@/data/restaurants';
 import { MapController } from './MapController';
@@ -13,10 +13,6 @@ const MAP_ZOOM = 10;
 export default function MapView() {
   const markerRefs = useRef<Map<string, L.Marker>>(new Map());
   const { selectRestaurant } = useAppState();
-
-  const polylinePositions: [number, number][] = [...RESTAURANTS]
-    .sort((a, b) => a.coordinates.lon - b.coordinates.lon)
-    .map(r => [r.coordinates.lat, r.coordinates.lon]);
 
   return (
     <MapContainer
@@ -39,14 +35,14 @@ export default function MapView() {
           eventHandlers={{ click: () => selectRestaurant(r.id) }}
         >
           <Popup minWidth={220} maxWidth={280}>
-            <div style={{ color: 'white' }}>
-              <h3 className="text-base font-semibold leading-tight text-white">{r.name}</h3>
-              <p className="text-sm font-normal text-white/70">{r.city} · {r.address}</p>
+            <div>
+              <h3 className="text-base font-semibold leading-tight text-gray-900">{r.name}</h3>
+              <p className="text-sm font-normal text-gray-600">{r.city} · {r.address}</p>
               <p>
                 <span className="text-[#FFA94D]">★</span>
-                <span className="text-white/80 text-sm"> {r.rating}</span>
+                <span className="text-gray-700 text-sm"> {r.rating}</span>
               </p>
-              <p className="text-sm text-white/60 italic" style={{
+              <p className="text-sm text-gray-500 italic" style={{
                 overflow: 'hidden',
                 display: '-webkit-box',
                 WebkitLineClamp: 2,
@@ -61,7 +57,6 @@ export default function MapView() {
           </Popup>
         </Marker>
       ))}
-      <Polyline positions={polylinePositions} />
       <MapController markerRefs={markerRefs} />
     </MapContainer>
   );
