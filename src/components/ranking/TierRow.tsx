@@ -1,4 +1,5 @@
 // src/components/ranking/TierRow.tsx
+import { useDroppable } from '@dnd-kit/core';
 import { SortableContext, rectSortingStrategy } from '@dnd-kit/sortable';
 import { useAppState } from '@/context/AppContext';
 import { TIER_STYLES } from '@/constants/tierStyles';
@@ -7,6 +8,7 @@ import { RestaurantCard } from './RestaurantCard';
 export function TierRow({ tier }: { tier: string }) {
   const { rankings } = useAppState();
   const items = rankings[tier as keyof typeof rankings] as string[];
+  const { setNodeRef } = useDroppable({ id: tier });
 
   return (
     <div
@@ -20,7 +22,7 @@ export function TierRow({ tier }: { tier: string }) {
       </div>
       {/* Card drop area */}
       <SortableContext items={items} strategy={rectSortingStrategy} id={tier}>
-        <div className="flex-1 flex flex-row flex-wrap gap-2 p-2 min-h-[72px] bg-white/10 transition-colors duration-150">
+        <div ref={setNodeRef} className="flex-1 flex flex-row flex-wrap gap-2 p-2 min-h-[72px] bg-white/10 transition-colors duration-150">
           {items.length === 0
             ? <div className="border-2 border-dashed border-white/20 rounded-lg flex-1 min-h-[56px]" />
             : items.map(id => <RestaurantCard key={id} id={id} />)
