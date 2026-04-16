@@ -62,12 +62,12 @@ Plans:
   4. A `DragOverlay` ghost follows the pointer/finger during drag; dragging on mobile does not accidentally scroll the page
   5. After any drop, refreshing the page restores the exact same tier assignments from LocalStorage
   6. Clicking Reset moves all restaurants back to the unranked pool and clears LocalStorage
-**Plans**: TBD
+**Plans**: 2 plans
+**UI hint**: yes
 
 Plans:
-- [ ] 03-01: Install `@dnd-kit/core` + `@dnd-kit/sortable`, configure `DndContext` with `PointerSensor` (distance: 8) + `TouchSensor` (delay: 250ms), define `TIER_STYLES` static lookup object, build `TierRow` and `UnrankedPool` components with `SortableContext`
-- [ ] 03-02: Implement cross-container drag logic (`onDragEnd` handler updating `AppStateContext` rankings), add `DragOverlay` with restaurant card ghost, wire `usePersistedRankings` writes on every drop, add Reset button that clears all tier assignments
-**UI hint**: yes
+- [ ] 03-01-PLAN.md — TIER_STYLES static constant, RestaurantCard with useSortable, TierRow with SortableContext, UnrankedPool, RankingView with DndContext and sensors
+- [ ] 03-02-PLAN.md — Cross-container drag logic (onDragEnd + resolveContainer), LocalStorage persistence on drop, App.tsx temporary wiring, human verification
 
 ### Phase 4: App Shell & Polish
 **Goal**: The app is a cohesive single-page experience with tab navigation, glassmorphism visual design, a working map after tab switches, and a passing production build deployable to Vercel or Netlify
@@ -95,5 +95,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete | 2026-04-14 |
 | 2. Map Feature | 0/2 | Planning complete | - |
-| 3. Ranking Feature | 0/2 | Not started | - |
+| 3. Ranking Feature | 0/2 | Planning complete | - |
 | 4. App Shell & Polish | 0/2 | Not started | - |
