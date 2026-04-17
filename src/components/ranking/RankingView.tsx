@@ -83,7 +83,7 @@ export function RankingView() {
   }
 
   return (
-    <div className="min-h-screen w-full bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900 overflow-y-auto">
+    <div className="overflow-y-auto">
       <div className="max-w-4xl mx-auto px-4 py-6 flex flex-col gap-4">
         {/* Header bar */}
         <div className="flex items-center justify-between px-4 py-3 glass-card">

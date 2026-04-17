@@ -10,7 +10,11 @@ import { useAppState } from '@/context/AppContext';
 const MAP_CENTER: [number, number] = [51.54, 7.23];
 const MAP_ZOOM = 10;
 
-export default function MapView() {
+interface MapViewProps {
+  isVisible?: boolean;
+}
+
+export default function MapView({ isVisible }: MapViewProps) {
   const markerRefs = useRef<Map<string, L.Marker>>(new Map());
   const { selectRestaurant } = useAppState();
 
@@ -57,7 +61,7 @@ export default function MapView() {
           </Popup>
         </Marker>
       ))}
-      <MapController markerRefs={markerRefs} />
+      <MapController markerRefs={markerRefs} isVisible={isVisible} />
     </MapContainer>
   );
 }

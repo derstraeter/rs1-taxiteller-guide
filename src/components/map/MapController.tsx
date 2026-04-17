@@ -7,9 +7,10 @@ import type L from 'leaflet';
 
 interface MapControllerProps {
   markerRefs: React.MutableRefObject<Map<string, L.Marker>>;
+  isVisible?: boolean;
 }
 
-export function MapController({ markerRefs }: MapControllerProps) {
+export function MapController({ markerRefs, isVisible }: MapControllerProps) {
   const map = useMap();
   const { selectedId } = useAppState();
   const prevIdRef = useRef<string | null>(null);
@@ -28,6 +29,14 @@ export function MapController({ markerRefs }: MapControllerProps) {
       marker?.openPopup();
     });
   }, [selectedId, map, markerRefs]);
+
+  // UX-04: invalidateSize when map becomes visible after tab switch
+  useEffect(() => {
+    if (!isVisible) return;
+    requestAnimationFrame(() => {
+      map.invalidateSize();
+    });
+  }, [isVisible, map]);
 
   return null;
 }
