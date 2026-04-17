@@ -12,21 +12,21 @@ Radfahrer auf dem RS1 finden auf einen Blick die besten Taxiteller-Restaurants a
 
 ### Validated
 
-(None yet — ship to validate)
+- [x] Interaktive Karte mit allen 12 Restaurants als Marker — Validated in Phase 2
+- [x] RS1-Route als Polyline (West→Ost, nach Längengrad sortiert) — Validated in Phase 2
+- [x] Restaurant-Popup auf Karte (Name, Rating, Adresse, Review-Snippet) — Validated in Phase 2
+- [x] Synchronisierte Liste: Klick in Liste zentriert Karte auf Restaurant — Validated in Phase 2
+- [x] Tier-Ranking (S–F) mit Drag & Drop im TierMaker-Stil — Validated in Phase 3
+- [x] LocalStorage-Persistenz für Tier-Rankings (`rs1-taxiteller-rankings`) — Validated in Phase 3
+- [x] Reset-Button: Alle Restaurants zurück in den Pool — Validated in Phase 3
+- [x] Apple Liquid Glass Design (Glasmorphism, Backdrop-Blur, semi-transparent) — Validated in Phase 4
+- [x] Tab-Navigation (Karte | Ranking) — Validated in Phase 4
+- [x] Badge für explizite Taxiteller-Erwähnungen in Reviews — Validated in Phase 4
 
 ### Active
 
-- [ ] Interaktive Karte mit allen 12 Restaurants als Marker
-- [ ] RS1-Route als Polyline (West→Ost, nach Längengrad sortiert)
-- [ ] Restaurant-Popup auf Karte (Name, Rating, Adresse, Review-Snippet)
-- [ ] Synchronisierte Liste: Klick in Liste zentriert Karte auf Restaurant
-- [ ] Tier-Ranking (S–F) mit Drag & Drop im TierMaker-Stil
-- [ ] LocalStorage-Persistenz für Tier-Rankings (`rs1-taxiteller-rankings`)
-- [ ] Reset-Button: Alle Restaurants zurück in den Pool
-- [ ] Apple Liquid Glass Design (Glasmorphism, Backdrop-Blur, semi-transparent)
-- [ ] Responsive Layout (Mobile-first, Desktop-Split 60/40)
-- [ ] Tab-Navigation (Karte | Ranking)
-- [ ] Badge für explizite Taxiteller-Erwähnungen in Reviews
+- [ ] Responsive Layout Mobile (375px sidebar + map usability) — Pending human UAT (UX-05)
+- [ ] Touch Drag-and-Drop ohne Scroll-Konflikte — Pending human UAT (UX-06)
 
 ### Out of Scope
 
@@ -79,4 +79,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-16 — Phase 3 complete: ranking feature fully implemented*
+*Last updated: 2026-04-17 — Phase 4 complete: app shell, tab nav, glassmorphism, deployment config*
