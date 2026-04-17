@@ -97,3 +97,20 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | 2. Map Feature | 0/2 | Planning complete | - |
 | 3. Ranking Feature | 0/2 | Planning complete | - |
 | 4. App Shell & Polish | 0/2 | Planning complete | - |
+
+## Backlog
+
+### Phase 999.1: Manual Restaurant Addition (BACKLOG)
+
+**Goal:** Users can manually add a restaurant by entering a name and address. The address is geocoded to coordinates and the new restaurant is persisted alongside the static data, appearing on the map and in the ranking pool.
+**Requirements:** TBD
+**Plans:** 0 plans
+
+Context captured from Phase 4 visual QA (2026-04-17):
+- Needs address input form/modal
+- Geocoding required (e.g. Nominatim/OpenStreetMap API — free, no key needed for low-volume hobby use)
+- Custom restaurants must persist in LocalStorage alongside the static RESTAURANTS list
+- Must integrate with ranking (appear in unranked pool) and map (marker added dynamically)
+
+Plans:
+- [ ] TBD (promote with /gsd-review-backlog when ready)
