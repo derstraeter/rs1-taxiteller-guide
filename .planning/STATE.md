@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Phase 999.1 context gathered
-last_updated: "2026-04-17T14:50:29.785Z"
-last_activity: 2026-04-17
+stopped_at: Phase 999.1 UI-SPEC approved
+last_updated: "2026-04-17T16:34:45.383Z"
+last_activity: 2026-04-17 -- Phase 999.1 execution started
 progress:
   total_phases: 5
   completed_phases: 4
-  total_plans: 8
+  total_plans: 10
   completed_plans: 8
-  percent: 100
+  percent: 80
 ---
 
 # Project State
@@ -21,14 +21,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-14)
 
 **Core value:** Radfahrer auf dem RS1 finden auf einen Blick die besten Taxiteller-Restaurants auf ihrer Route und können sie nach eigenem Geschmack ranken.
-**Current focus:** Phase 04 — app-shell-polish
+**Current focus:** Phase 999.1 — manual-restaurant-addition
 
 ## Current Position
 
-Phase: 999.1
-Plan: Not started
-Status: Executing Phase 04
-Last activity: 2026-04-17
+Phase: 999.1 (manual-restaurant-addition) — EXECUTING
+Plan: 1 of 2
+Status: Executing Phase 999.1
+Last activity: 2026-04-17 -- Phase 999.1 execution started
 
 Progress: [░░░░░░░░░░] 0%
 
@@ -87,6 +87,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-17T14:50:29.780Z
-Stopped at: Phase 999.1 context gathered
-Resume file: .planning/phases/999.1-manual-restaurant-addition/999.1-CONTEXT.md
+Last session: 2026-04-17T15:02:02.117Z
+Stopped at: Phase 999.1 UI-SPEC approved
+Resume file: .planning/phases/999.1-manual-restaurant-addition/999.1-UI-SPEC.md

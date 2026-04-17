@@ -104,8 +104,8 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 **Goal:** Users can manually add a restaurant by entering a name and address. The address is geocoded to coordinates and the new restaurant is persisted alongside the static data, appearing on the map and in the ranking pool.
 **Requirements:** CUSTOM-DATA-LAYER, CUSTOM-UI-INTEGRATION
-**Plans:** 2 plans
+**Plans:** 1/2 plans executed
 
 Plans:
-- [ ] 999.1-01-PLAN.md — Custom restaurant data layer: useCustomRestaurants hook, StoredCustomRestaurants type, AppContext extension with allRestaurants, useRankings reset fix
+- [x] 999.1-01-PLAN.md — Custom restaurant data layer: useCustomRestaurants hook, StoredCustomRestaurants type, AppContext extension with allRestaurants, useRankings reset fix
 - [ ] 999.1-02-PLAN.md — Consumer migration (MapView, RestaurantList, RestaurantCard), AddRestaurantModal with Nominatim geocoding, + button in TabNav, human verification
