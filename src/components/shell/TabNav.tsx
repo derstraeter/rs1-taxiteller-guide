@@ -11,7 +11,7 @@ export function TabNav({ activeTab, onTabChange }: TabNavProps) {
     <nav
       role="navigation"
       aria-label="Hauptnavigation"
-      className="fixed top-0 left-0 right-0 z-50 glass-nav flex items-center gap-1 px-4 h-12"
+      className="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-1 px-2 py-1.5 bg-white/10 backdrop-blur-md border border-white/20 shadow-lg rounded-2xl"
     >
       <div role="tablist" className="flex items-center gap-1">
         {(['karte', 'ranking'] as const).map((tab) => (
@@ -22,10 +22,10 @@ export function TabNav({ activeTab, onTabChange }: TabNavProps) {
             aria-selected={activeTab === tab}
             onClick={() => onTabChange(tab)}
             className={[
-              'px-4 py-2 text-base font-semibold rounded-t-lg transition-colors duration-150',
+              'px-5 py-2 text-sm font-semibold rounded-xl transition-all duration-150',
               activeTab === tab
-                ? 'text-white border-b-2 border-[#38D9A9]'
-                : 'text-white/50 hover:text-white/80',
+                ? 'bg-white/20 text-white shadow-sm'
+                : 'text-white/50 hover:text-white/80 hover:bg-white/10',
             ].join(' ')}
           >
             {tab === 'karte' ? 'Karte' : 'Ranking'}

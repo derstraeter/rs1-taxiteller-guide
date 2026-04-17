@@ -3,6 +3,7 @@ import { lazy, Suspense, useState } from 'react';
 import { TabNav } from './TabNav';
 import { MapSkeleton } from '@/components/map/MapSkeleton';
 import { RankingView } from '@/components/ranking/RankingView';
+import { RestaurantList } from '@/components/restaurants/RestaurantList';
 
 const MapView = lazy(() => import('@/components/map/MapView'));
 
@@ -12,22 +13,28 @@ export function AppShell() {
   const [activeTab, setActiveTab] = useState<Tab>('karte');
 
   return (
-    <div className="min-h-screen w-full bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900">
+    <div className="h-screen w-full bg-[#2e2e2e] overflow-hidden">
       <TabNav activeTab={activeTab} onTabChange={setActiveTab} />
-      <div className="pt-12">
+      {/* pt-16 clears the fixed pill nav (top-4 + ~44px height) */}
+      <div className="pt-16 h-full">
         <div
           role="tabpanel"
           aria-hidden={activeTab !== 'karte'}
-          className={activeTab === 'karte' ? 'block h-[calc(100vh-3rem)]' : 'hidden'}
+          className={activeTab === 'karte' ? 'flex h-full' : 'hidden'}
         >
-          <Suspense fallback={<MapSkeleton />}>
-            <MapView isVisible={activeTab === 'karte'} />
-          </Suspense>
+          <div className="w-72 flex-none overflow-hidden">
+            <RestaurantList />
+          </div>
+          <div className="flex-1">
+            <Suspense fallback={<MapSkeleton />}>
+              <MapView isVisible={activeTab === 'karte'} />
+            </Suspense>
+          </div>
         </div>
         <div
           role="tabpanel"
           aria-hidden={activeTab !== 'ranking'}
-          className={activeTab === 'ranking' ? 'block' : 'hidden'}
+          className={activeTab === 'ranking' ? 'block h-full overflow-y-auto' : 'hidden'}
         >
           <RankingView />
         </div>
