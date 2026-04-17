@@ -2,67 +2,128 @@
 phase: 04-app-shell-polish
 reviewed: 2026-04-17T00:00:00Z
 depth: standard
-files_reviewed: 8
+files_reviewed: 10
 files_reviewed_list:
   - netlify.toml
   - src/App.tsx
   - src/components/map/MapController.tsx
   - src/components/map/MapView.tsx
   - src/components/ranking/RankingView.tsx
+  - src/components/ranking/TierRow.tsx
+  - src/components/ranking/UnrankedPool.tsx
   - src/components/shell/AppShell.tsx
   - src/components/shell/TabNav.tsx
   - vercel.json
 findings:
   critical: 0
-  warning: 4
-  info: 3
-  total: 7
+  warning: 5
+  info: 4
+  total: 9
 status: issues_found
 ---
 
 # Phase 04: Code Review Report
 
-**Reviewed:** 2026-04-17T00:00:00Z
+**Reviewed:** 2026-04-17
 **Depth:** standard
-**Files Reviewed:** 8
+**Files Reviewed:** 10
 **Status:** issues_found
 
 ## Summary
 
-Eight files covering the app shell, tab navigation, map components, and deployment configuration were reviewed. The architecture is clean: lazy-loading of `MapView`, the `MapController` invalidate-size fix, and `DndContext` drag handling are all correctly implemented. No security vulnerabilities or data-loss bugs were found.
+Ten files covering the app shell, tab navigation, map components, ranking board, and deployment configuration were reviewed. The architecture is clean: lazy-loading of `MapView`, the `MapController` invalidate-size / rAF-cancel fix, and `DndContext` drag-and-drop handling are all correctly structured. No security vulnerabilities or data-loss bugs were found.
 
-Four warnings were identified: a layout overflow that will cause the map tab panel to exceed the viewport height, a missing `aria-controls` / `aria-labelledby` linkage that makes the tab ARIA pattern incomplete, an unguarded access to `active.data.current?.sortable.containerId` that can silently produce `undefined` when a non-sortable item is dragged, and a `requestAnimationFrame` call inside `useEffect` that is not cancelled on cleanup. Three informational items cover duplicate `Tab` type declarations, a missing `tabIndex` on tab buttons, and a minor JSX indentation inconsistency.
+Five warnings cover: an unsafe cast of drag-source container ID that silently becomes `undefined`, an incomplete ARIA tab pattern (missing `aria-controls` / `aria-labelledby` wiring), a double-scroll nesting risk between `AppShell` and `RankingView`, a `setNodeRef` placed only on the empty-state element in `UnrankedPool` meaning the drop zone disappears when items are present, and missing `tabIndex` management on tab buttons. Four informational items cover code quality: a duplicate `Tab` type, an uncancelled `requestAnimationFrame` in the prior review that was subsequently fixed (confirmed in current code), an undocumented magic zoom constant, and a `createMarkerIcon` allocation on every render.
+
+---
 
 ## Warnings
 
-### WR-01: Map tab panel overflows viewport — `h-full` inside `pt-16 h-full` causes scroll
+### WR-01: Unsafe cast of `active.data.current?.sortable.containerId` — silent `undefined` on non-sortable drag source
 
-**File:** `src/components/shell/AppShell.tsx:19-23`
+**File:** `src/components/ranking/RankingView.tsx:46`
 
-**Issue:** The outer wrapper has `h-screen` + `overflow-hidden`. The inner wrapper is `pt-16 h-full`, which makes it `100vh + 64px` tall — 64 px taller than its parent. The flex child (`flex h-full`) inherits the same inflated height. This causes the Leaflet map container to be taller than the visible viewport; the bottom 64 px of the map is hidden behind the padding and the `overflow-hidden` clips it. The symptom is that the map tile row at the very bottom is always cut off and the bottom strip of popups may be unreachable.
+**Issue:** `active.data.current?.sortable.containerId` uses optional chaining on `data.current` but then accesses `.sortable.containerId` without guarding that `sortable` itself exists. If `data.current` is non-null but lacks the `sortable` key (e.g., a future draggable that is not inside a `SortableContext`), the expression throws `TypeError: Cannot read properties of undefined (reading 'containerId')`. The TypeScript cast to `string` hides this at compile time.
 
-**Fix:** Replace `pt-16 h-full` with `h-[calc(100vh-4rem)]` (where `4rem` matches the `pt-16` / tab nav clearance), so the inner container height is computed correctly:
+**Fix:** Add optional chaining on `.sortable` and provide a safe fallback:
 
 ```tsx
-// Before
-<div className="pt-16 h-full">
+const sourceContainer =
+  (active.data.current?.sortable?.containerId as string | undefined) ?? 'unranked';
+if (!sourceContainer) return; // belt-and-suspenders: bail if still missing
+```
 
-// After
-<div className="h-[calc(100vh-4rem)]">
+Moving `setActiveId(null)` before the guard also ensures the overlay is always cleared:
+
+```tsx
+function handleDragEnd(event: DragEndEvent) {
+  const { active, over } = event;
+  setActiveId(null);
+  if (!over) return;
+
+  const draggedId = active.id as string;
+  const overId = over.id as string;
+  const sourceContainer = active.data.current?.sortable?.containerId as string | undefined;
+  if (!sourceContainer) return;
+
+  const destContainer = resolveContainer(overId, rankings);
+  // ... rest unchanged
+}
 ```
 
 ---
 
-### WR-02: ARIA tab pattern is incomplete — missing `aria-controls` and `aria-labelledby`
+### WR-02: `setNodeRef` in `UnrankedPool` is bound only to the empty-state element — drop target disappears when items are present
 
-**File:** `src/components/shell/TabNav.tsx:20-30` and `src/components/shell/AppShell.tsx:21-38`
+**File:** `src/components/ranking/UnrankedPool.tsx:23-26`
 
-**Issue:** The `role="tab"` buttons have `aria-selected` but no `aria-controls` linking them to their panels. The `role="tabpanel"` divs have no `id` and no `aria-labelledby` pointing back to their tab. Screen readers cannot programmatically associate a tab with its panel, making the navigation non-functional for assistive technology despite the correct roles being present.
+**Issue:** `setNodeRef` from `useDroppable` is applied to the `<p>` element rendered when the pool is empty, and to the `<div>` wrapper when items exist. However the wrapping `<SortableContext>` container itself (the outer `<div>` with `glass-card`) does not receive `setNodeRef`. This means dnd-kit's drop detection uses whichever inner element has the ref. When the pool is non-empty, the ref is correctly on the item container. But when the pool is empty, the ref is on the `<p>` element — which has no defined height in the current styles beyond `py-4`. If that `<p>` collapses or is replaced by a different element in a future edit, the drop zone becomes inactive.
 
-**Fix:** Add matching `id` / `aria-controls` / `aria-labelledby` attributes:
+More critically: the conditional splits `setNodeRef` between two separate branches. Only one branch is in the DOM at a time. dnd-kit deregisters and re-registers the droppable on every empty/non-empty transition, which can miss a drop event fired exactly at the moment of transition.
+
+**Fix:** Attach `setNodeRef` to the stable outer wrapper div instead:
 
 ```tsx
-// TabNav.tsx — add aria-controls to each button
+export function UnrankedPool() {
+  const { rankings } = useAppState();
+  const { setNodeRef } = useDroppable({ id: 'unranked' });
+
+  return (
+    <div
+      ref={setNodeRef}                          // stable ref on outer container
+      className="glass-card p-4 flex flex-col gap-3"
+      role="region"
+      aria-label="Unbewertete Restaurants"
+    >
+      <div className="flex items-center justify-between">
+        <span className="text-sm font-normal text-white/70">Unbewertet</span>
+        <span className="text-xs text-white/50">{rankings.unranked.length} Restaurants</span>
+      </div>
+      <SortableContext items={rankings.unranked} strategy={rectSortingStrategy} id="unranked">
+        {rankings.unranked.length === 0
+          ? <p className="text-sm text-white/50 italic py-4 text-center">Alle Restaurants wurden bewertet.</p>
+          : <div className="flex flex-row flex-wrap gap-2">
+              {rankings.unranked.map(id => <RestaurantCard key={id} id={id} />)}
+            </div>
+        }
+      </SortableContext>
+    </div>
+  );
+}
+```
+
+---
+
+### WR-03: ARIA tab pattern is incomplete — missing `aria-controls` and `aria-labelledby`
+
+**File:** `src/components/shell/TabNav.tsx:18-32` and `src/components/shell/AppShell.tsx:19-39`
+
+**Issue:** The `role="tab"` buttons have `aria-selected` but no `aria-controls` linking them to their panels. The `role="tabpanel"` divs carry no `id` and no `aria-labelledby` pointing back to their controlling tab. Screen readers cannot programmatically associate a tab with its panel, making assistive-technology navigation non-functional despite the correct roles being present.
+
+**Fix:**
+
+```tsx
+// TabNav.tsx — add id and aria-controls to each button
 <button
   key={tab}
   id={`tab-${tab}`}
@@ -80,111 +141,126 @@ Four warnings were identified: a layout overflow that will cause the map tab pan
   aria-hidden={activeTab !== 'karte'}
   ...
 >
+<div
+  id="panel-ranking"
+  role="tabpanel"
+  aria-labelledby="tab-ranking"
+  aria-hidden={activeTab !== 'ranking'}
+  ...
+>
 ```
 
 ---
 
-### WR-03: Unsafe cast of `active.data.current?.sortable.containerId` — can silently become `undefined`
+### WR-04: Double-scroll nesting risk between `AppShell` ranking panel and `RankingView`
 
-**File:** `src/components/ranking/RankingView.tsx:46`
+**File:** `src/components/shell/AppShell.tsx:36` and `src/components/ranking/RankingView.tsx:86`
 
-**Issue:** `active.data.current?.sortable.containerId` is cast to `string` unconditionally. If a non-sortable element somehow becomes a drag source (e.g., the `DragOverlay` ghost itself, or a future item that is draggable but not inside a `SortableContext`), `active.data.current` is `undefined` or the `sortable` sub-key is absent. The cast silently produces `undefined as string`, and `resolveContainer` then falls through to the default `'unranked'` — potentially moving an item to the wrong container without any visible error.
+**Issue:** `AppShell` sets `overflow-y-auto h-full` on the ranking tab panel div (line 36). `RankingView`'s root div (line 86) also sets `overflow-y-auto` but has no explicit height, so its height is determined by its content. The result is that `RankingView` grows to fit its children and its own scroll region is never activated — scrolling happens on the outer `AppShell` panel. This works coincidentally today but breaks if `RankingView` ever gets a height constraint: both scroll bars would appear simultaneously, creating a nested-scroll UX problem.
 
-**Fix:** Guard against the missing data before proceeding with the move:
+**Fix:** Assign explicit ownership of scrolling to a single element. The cleanest approach is to let `RankingView` own the scroll and remove it from `AppShell`:
 
 ```tsx
-function handleDragEnd(event: DragEndEvent) {
-  const { active, over } = event;
-  setActiveId(null);
-  if (!over) return;
+// AppShell.tsx — ranking panel: remove overflow-y-auto, keep h-full
+<div
+  role="tabpanel"
+  aria-hidden={activeTab !== 'ranking'}
+  className={activeTab === 'ranking' ? 'block h-full' : 'hidden'}
+>
 
-  const draggedId = active.id as string;
-  const overId = over.id as string;
-  const sourceContainer = active.data.current?.sortable?.containerId as string | undefined;
-
-  if (!sourceContainer) return; // not a sortable item — bail out safely
-
-  const destContainer = resolveContainer(overId, rankings);
-  // ... rest of logic unchanged
-}
-```
-
-Note: `setActiveId(null)` is moved before the early returns so the overlay is always cleared even when bailing out early.
-
----
-
-### WR-04: `requestAnimationFrame` not cancelled on cleanup in `MapController`
-
-**File:** `src/components/map/MapController.tsx:35-39`
-
-**Issue:** When `isVisible` changes and the component unmounts (or `isVisible` flips again quickly during a fast tab switch), the queued `requestAnimationFrame` callback still fires and calls `map.invalidateSize()` on a potentially unmounted or stale map instance. In React Strict Mode (dev) this is triggered twice, and during rapid tab toggling it can call `invalidateSize` after the map container is hidden, which may produce a Leaflet console warning.
-
-**Fix:** Cancel the frame request on cleanup:
-
-```tsx
-useEffect(() => {
-  if (!isVisible) return;
-  const frameId = requestAnimationFrame(() => {
-    map.invalidateSize();
-  });
-  return () => cancelAnimationFrame(frameId);
-}, [isVisible, map]);
+// RankingView.tsx — root div: add h-full so the scroll container has a fixed height
+<div className="h-full overflow-y-auto">
 ```
 
 ---
 
-## Info
+### WR-05: Tab buttons missing `tabIndex` management — violates WAI-ARIA Tabs keyboard pattern
 
-### IN-01: Duplicate `Tab` type declaration
+**File:** `src/components/shell/TabNav.tsx:17-32`
 
-**File:** `src/components/shell/TabNav.tsx:2` and `src/components/shell/AppShell.tsx:10`
+**Issue:** The WAI-ARIA Tabs pattern requires only the selected tab to be reachable via `Tab` key (`tabIndex={0}`), with inactive tabs set to `tabIndex={-1}` and arrow keys used to move focus between them. Currently all buttons are in the natural tab order simultaneously. Users navigating by keyboard will tab through both buttons before reaching page content instead of entering the panel directly.
 
-**Issue:** The `type Tab = 'karte' | 'ranking'` literal union is declared independently in both files. If a third tab is added, both declarations must be updated in sync. A mismatch would not cause a runtime error (both files use their own local type) but would be confusing and is a maintainability hazard.
-
-**Fix:** Extract the type to a shared location (e.g., `src/types/index.ts` or a new `src/types/shell.ts`) and import it in both files.
-
----
-
-### IN-02: Tab buttons missing `tabIndex` management
-
-**File:** `src/components/shell/TabNav.tsx:20-30`
-
-**Issue:** The WAI-ARIA Tabs pattern requires that only the active tab be in the tab order (`tabIndex={0}`) and inactive tabs use `tabIndex={-1}`, with arrow-key navigation moving focus between tabs. Currently all buttons are in the natural tab order simultaneously, which is technically functional but deviates from the expected keyboard UX for a `role="tablist"`.
-
-**Fix:** Add `tabIndex` and arrow-key `onKeyDown` handling:
+**Fix:** Add `tabIndex` to each button:
 
 ```tsx
 tabIndex={activeTab === tab ? 0 : -1}
 ```
 
-Arrow-key navigation is the fuller fix, but at minimum the `tabIndex` differentiation removes the tab-order deviation.
+For full compliance, add arrow-key `onKeyDown` handling on the `role="tablist"` div to move focus between tabs.
 
 ---
 
-### IN-03: JSX indentation inconsistency in `MapView.tsx`
+## Info
 
-**File:** `src/components/map/MapView.tsx:54-56`
+### IN-01: Duplicate `Tab` type declaration in `AppShell.tsx` and `TabNav.tsx`
 
-**Issue:** The `<Marker>` JSX element is not indented to match the surrounding `return (` block indentation level, while `<MapContainer>` and `<TileLayer>` are. The `return` of the `.map()` callback is at the same indentation level as the `<Marker>` open tag, which is non-standard.
+**File:** `src/components/shell/AppShell.tsx:10` and `src/components/shell/TabNav.tsx:2`
 
-**Fix:** Align `<Marker>` to be indented one level inside the `return (`:
+**Issue:** `type Tab = 'karte' | 'ranking'` is declared independently in both files. Adding a third tab requires updating both declarations; a mismatch would produce a subtle type error only at the call site.
+
+**Fix:** Extract the type to a shared location (e.g., `src/types/index.ts` or `src/components/shell/types.ts`) and import it in both files.
+
+---
+
+### IN-02: Magic number `14` for fly-to zoom level in `MapController`
+
+**File:** `src/components/map/MapController.tsx:25`
+
+**Issue:** `map.flyTo([...], 14)` uses a hardcoded zoom level with no label. The module-level `MAP_ZOOM = 10` in `MapView.tsx` establishes the convention of named constants for zoom values, but this zoom level is not named.
+
+**Fix:**
 
 ```tsx
-{RESTAURANTS.map(r => {
-  const tier = getTierForRestaurant(r.id, rankings);
-  return (
-    <Marker
-      key={r.id}
-      ...
-    >
-      ...
-    </Marker>
-  );
-})}
+const FLY_TO_ZOOM = 14; // street-level zoom for selected restaurant focus
+map.flyTo([restaurant.coordinates.lat, restaurant.coordinates.lon], FLY_TO_ZOOM);
 ```
 
 ---
 
-_Reviewed: 2026-04-17T00:00:00Z_
+### IN-03: `createMarkerIcon` allocates a new `L.DivIcon` on every render of `MapView`
+
+**File:** `src/components/map/MapView.tsx:23-31`
+
+**Issue:** `createMarkerIcon` is called inside the `RESTAURANTS.map(...)` render body, creating a new Leaflet `DivIcon` object per restaurant per render. Leaflet markers do not visually flicker because icon changes are applied via `setIcon`, but unnecessary allocations accumulate across re-renders triggered by any rankings state change.
+
+**Fix:** Memoize at the module level by keying on the 7 tiers plus `null`:
+
+```tsx
+const TIER_ICON_CACHE = new Map<string, L.DivIcon>();
+
+function getMarkerIcon(tier: Tier | null): L.DivIcon {
+  const key = tier ?? 'unranked';
+  if (!TIER_ICON_CACHE.has(key)) {
+    TIER_ICON_CACHE.set(key, createMarkerIcon(tier));
+  }
+  return TIER_ICON_CACHE.get(key)!;
+}
+```
+
+---
+
+### IN-04: `getTierForRestaurant` iterates all tier arrays linearly on each render
+
+**File:** `src/components/map/MapView.tsx:15-21`
+
+**Issue:** For N restaurants and up to 7 tiers with M items each, this is O(N * 7 * M) per render. With the current small dataset this is negligible. Flagged as a quality note for when the dataset grows.
+
+**Fix:** Build a reverse-lookup map once via `useMemo`:
+
+```tsx
+const tierById = useMemo(() => {
+  const map = new Map<string, Tier>();
+  const tiers: Tier[] = ['S', 'A', 'B', 'C', 'D', 'E', 'F'];
+  for (const tier of tiers) {
+    for (const id of rankings[tier]) map.set(id, tier);
+  }
+  return map;
+}, [rankings]);
+// Then: const tier = tierById.get(r.id) ?? null;
+```
+
+---
+
+_Reviewed: 2026-04-17_
 _Reviewer: Claude (gsd-code-reviewer)_
 _Depth: standard_
