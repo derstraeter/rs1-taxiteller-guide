@@ -7,7 +7,7 @@ import type { UserRankings, StoredRankings } from '@/types';
 const STORAGE_KEY = 'rs1-taxiteller-rankings';
 const SCHEMA_VERSION = 'v1';
 
-function createDefaultRankings(): UserRankings {
+function createDefaultRankings(extraIds: string[] = []): UserRankings {
   return {
     S: [],
     A: [],
@@ -16,7 +16,7 @@ function createDefaultRankings(): UserRankings {
     D: [],
     E: [],
     F: [],
-    unranked: RESTAURANTS.map((r) => r.id),
+    unranked: [...RESTAURANTS.map((r) => r.id), ...extraIds],
   };
 }
 
@@ -40,7 +40,7 @@ function loadInitialValue(): StoredRankings {
   }
 }
 
-export function useRankings(): [UserRankings, (rankings: UserRankings) => void, () => void] {
+export function useRankings(): [UserRankings, (rankings: UserRankings) => void, (extraIds?: string[]) => void] {
   const [stored, setStored] = useLocalStorage<StoredRankings>(
     STORAGE_KEY,
     loadInitialValue(),
@@ -53,8 +53,8 @@ export function useRankings(): [UserRankings, (rankings: UserRankings) => void, 
     [setStored],
   );
 
-  const resetRankings = useCallback(() => {
-    setStored({ version: SCHEMA_VERSION, rankings: createDefaultRankings() });
+  const resetRankings = useCallback((extraIds: string[] = []) => {
+    setStored({ version: SCHEMA_VERSION, rankings: createDefaultRankings(extraIds) });
   }, [setStored]);
 
   return [stored.rankings, setRankings, resetRankings];

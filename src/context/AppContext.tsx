@@ -1,7 +1,9 @@
 // src/context/AppContext.tsx
-import { createContext, useContext, useReducer, type ReactNode } from 'react';
+import { createContext, useContext, useReducer, useMemo, useCallback, type ReactNode } from 'react';
 import { useRankings } from '@/hooks/useRankings';
-import type { AppAction, UserRankings } from '@/types';
+import { useCustomRestaurants } from '@/hooks/useCustomRestaurants';
+import { RESTAURANTS } from '@/data/restaurants';
+import type { AppAction, UserRankings, Restaurant } from '@/types';
 
 interface AppContextValue {
   selectedId: string | null;
@@ -9,6 +11,9 @@ interface AppContextValue {
   selectRestaurant: (id: string | null) => void;
   setRankings: (rankings: UserRankings) => void;
   resetRankings: () => void;
+  customRestaurants: Restaurant[];
+  addCustomRestaurant: (r: Restaurant) => void;
+  allRestaurants: Restaurant[];
 }
 
 const AppStateContext = createContext<AppContextValue | null>(null);
@@ -24,7 +29,17 @@ function appReducer(state: { selectedId: string | null }, action: AppAction): { 
 
 export function AppContextProvider({ children }: { children: ReactNode }) {
   const [localState, dispatch] = useReducer(appReducer, { selectedId: null });
-  const [rankings, setRankings, resetRankings] = useRankings();
+  const [rankings, setRankings, resetRankingsBase] = useRankings();
+  const { customRestaurants, addRestaurant } = useCustomRestaurants();
+
+  const allRestaurants = useMemo(
+    () => [...RESTAURANTS, ...customRestaurants],
+    [customRestaurants],
+  );
+
+  const resetWithCustom = useCallback(() => {
+    resetRankingsBase(customRestaurants.map((r) => r.id));
+  }, [resetRankingsBase, customRestaurants]);
 
   const selectRestaurant = (id: string | null) => {
     dispatch({ type: 'SELECT', id });
@@ -35,7 +50,10 @@ export function AppContextProvider({ children }: { children: ReactNode }) {
     rankings,
     selectRestaurant,
     setRankings,
-    resetRankings,
+    resetRankings: resetWithCustom,
+    customRestaurants,
+    addCustomRestaurant: addRestaurant,
+    allRestaurants,
   };
 
   return (
