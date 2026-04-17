@@ -83,7 +83,7 @@ Plans:
 **UI hint**: yes
 
 Plans:
-- [ ] 04-01-PLAN.md — AppShell with fixed TabNav, tab state, CSS display toggle for MapView (lazy) and RankingView, invalidateSize + rAF on map-tab activation
+- [x] 04-01-PLAN.md — AppShell with fixed TabNav, tab state, CSS display toggle for MapView (lazy) and RankingView, invalidateSize + rAF on map-tab activation
 - [ ] 04-02-PLAN.md — Deployment configs (vercel.json, netlify.toml), production build verification, human visual verification checkpoint
 
 ## Progress
