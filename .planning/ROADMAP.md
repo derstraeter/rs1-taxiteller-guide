@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [ ] **Phase 1: Foundation** - Vite scaffold, TypeScript types, restaurant data, AppStateContext, persistence hook, Leaflet icon fix
 - [ ] **Phase 2: Map Feature** - Interactive Leaflet map with 12 markers, RS1 polyline, popups, synced sidebar list, responsive layout
-- [ ] **Phase 3: Ranking Feature** - dnd-kit tier board (S–F), unranked pool, cross-container drag, DragOverlay, LocalStorage, Reset button
+- [ ] **Phase 3: Ranking Feature** - dnd-kit tier board (S-F), unranked pool, cross-container drag, DragOverlay, LocalStorage, Reset button
 - [ ] **Phase 4: App Shell & Polish** - Tab navigation, glassmorphism styling, invalidateSize tab fix, Vercel build config
 
 ## Phase Details
@@ -103,14 +103,9 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 ### Phase 999.1: Manual Restaurant Addition (BACKLOG)
 
 **Goal:** Users can manually add a restaurant by entering a name and address. The address is geocoded to coordinates and the new restaurant is persisted alongside the static data, appearing on the map and in the ranking pool.
-**Requirements:** TBD
-**Plans:** 0 plans
-
-Context captured from Phase 4 visual QA (2026-04-17):
-- Needs address input form/modal
-- Geocoding required (e.g. Nominatim/OpenStreetMap API — free, no key needed for low-volume hobby use)
-- Custom restaurants must persist in LocalStorage alongside the static RESTAURANTS list
-- Must integrate with ranking (appear in unranked pool) and map (marker added dynamically)
+**Requirements:** CUSTOM-DATA-LAYER, CUSTOM-UI-INTEGRATION
+**Plans:** 2 plans
 
 Plans:
-- [ ] TBD (promote with /gsd-review-backlog when ready)
+- [ ] 999.1-01-PLAN.md — Custom restaurant data layer: useCustomRestaurants hook, StoredCustomRestaurants type, AppContext extension with allRestaurants, useRankings reset fix
+- [ ] 999.1-02-PLAN.md — Consumer migration (MapView, RestaurantList, RestaurantCard), AddRestaurantModal with Nominatim geocoding, + button in TabNav, human verification
