@@ -37,6 +37,12 @@ export interface StoredRankings {
   rankings: UserRankings;
 }
 
+/** Schema wrapper for custom restaurant LocalStorage persistence (per D-09). */
+export interface StoredCustomRestaurants {
+  version: string;
+  restaurants: Restaurant[];
+}
+
 /** App-wide state shape used by AppStateContext. */
 export interface AppState {
   selectedId: string | null;
