@@ -15,8 +15,7 @@ export function AppShell() {
   return (
     <div className="h-screen w-full bg-[#2e2e2e] overflow-hidden">
       <TabNav activeTab={activeTab} onTabChange={setActiveTab} />
-      {/* pt-16 clears the fixed pill nav (top-4 + ~44px height) */}
-      <div className="pt-16 h-full">
+      <div className="h-[calc(100vh-4rem)] mt-16">
         <div
           role="tabpanel"
           aria-hidden={activeTab !== 'karte'}

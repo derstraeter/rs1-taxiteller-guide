@@ -33,9 +33,10 @@ export function MapController({ markerRefs, isVisible }: MapControllerProps) {
   // UX-04: invalidateSize when map becomes visible after tab switch
   useEffect(() => {
     if (!isVisible) return;
-    requestAnimationFrame(() => {
+    const rafId = requestAnimationFrame(() => {
       map.invalidateSize();
     });
+    return () => cancelAnimationFrame(rafId);
   }, [isVisible, map]);
 
   return null;
