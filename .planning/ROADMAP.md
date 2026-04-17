@@ -79,12 +79,12 @@ Plans:
   3. The UI uses glassmorphism style (backdrop-blur, semi-transparent panels, rounded corners) and tier rows display their correct colors (S=coral through F=cyan)
   4. The layout is usable on a 375px-wide mobile screen with no horizontal scroll; drag-and-drop on touch devices does not conflict with page scrolling
   5. `npm run build` completes without errors and the `dist/` output serves correctly as a static site (Taxiteller badge renders on cards with `hasTaxitellerMention: true`)
-**Plans**: TBD
+**Plans**: 2 plans
+**UI hint**: yes
 
 Plans:
-- [ ] 04-01: Build `AppShell` with fixed `TabNav` component, wire tab state to toggle between `MapView` (lazy) and `RankingView`, implement `invalidateSize` + `requestAnimationFrame` on map-tab activation
-- [ ] 04-02: Apply glassmorphism Tailwind classes globally (backdrop-blur-md, bg-white/15, border-white/20), enforce tier color palette via `TIER_STYLES`, add Taxiteller badge to `RestaurantCard`, audit mobile breakpoints (640px, 768px, 1024px), add `vercel.json` / `netlify.toml` rewrite rule for SPA routing, run production build and fix any issues
-**UI hint**: yes
+- [ ] 04-01-PLAN.md — AppShell with fixed TabNav, tab state, CSS display toggle for MapView (lazy) and RankingView, invalidateSize + rAF on map-tab activation
+- [ ] 04-02-PLAN.md — Deployment configs (vercel.json, netlify.toml), production build verification, human visual verification checkpoint
 
 ## Progress
 
@@ -96,4 +96,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | 1. Foundation | 2/2 | Complete | 2026-04-14 |
 | 2. Map Feature | 0/2 | Planning complete | - |
 | 3. Ranking Feature | 0/2 | Planning complete | - |
-| 4. App Shell & Polish | 0/2 | Not started | - |
+| 4. App Shell & Polish | 0/2 | Planning complete | - |
