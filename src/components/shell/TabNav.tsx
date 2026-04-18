@@ -4,9 +4,10 @@ type Tab = 'karte' | 'ranking';
 interface TabNavProps {
   activeTab: Tab;
   onTabChange: (tab: Tab) => void;
+  onAddRestaurant: () => void;
 }
 
-export function TabNav({ activeTab, onTabChange }: TabNavProps) {
+export function TabNav({ activeTab, onTabChange, onAddRestaurant }: TabNavProps) {
   return (
     <nav
       role="navigation"
@@ -32,6 +33,16 @@ export function TabNav({ activeTab, onTabChange }: TabNavProps) {
           </button>
         ))}
       </div>
+      <div className="w-px h-5 bg-white/20 mx-1" />
+      <button
+        type="button"
+        aria-label="Restaurant manuell hinzufügen"
+        onClick={onAddRestaurant}
+        className="px-5 py-2 text-sm font-semibold rounded-xl transition-all duration-150 bg-white/10 text-white/70 border border-white/20 hover:bg-white/20 hover:text-white active:scale-95"
+      >
+        <span className="hidden sm:inline">+ Hinzufügen</span>
+        <span className="sm:hidden">+</span>
+      </button>
     </nav>
   );
 }
