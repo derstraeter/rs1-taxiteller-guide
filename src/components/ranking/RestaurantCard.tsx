@@ -1,7 +1,7 @@
 // src/components/ranking/RestaurantCard.tsx
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { RESTAURANTS } from '@/data/restaurants';
+import { useAppState } from '@/context/AppContext';
 
 interface RestaurantCardProps {
   id: string;
@@ -9,7 +9,8 @@ interface RestaurantCardProps {
 }
 
 export function RestaurantCard({ id, isOverlay }: RestaurantCardProps) {
-  const restaurant = RESTAURANTS.find(r => r.id === id);
+  const { allRestaurants } = useAppState();
+  const restaurant = allRestaurants.find(r => r.id === id);
 
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id });
 

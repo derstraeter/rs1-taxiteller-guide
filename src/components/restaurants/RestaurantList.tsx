@@ -1,8 +1,10 @@
 // src/components/restaurants/RestaurantList.tsx
-import { RESTAURANTS } from '@/data/restaurants';
 import { RestaurantListItem } from './RestaurantListItem';
+import { useAppState } from '@/context/AppContext';
 
 export function RestaurantList() {
+  const { allRestaurants } = useAppState();
+
   return (
     <div className="glass-card h-full flex flex-col p-0 rounded-none lg:rounded-xl">
       {/* Panel header */}
@@ -11,7 +13,7 @@ export function RestaurantList() {
       </div>
       {/* Scrollable list body */}
       <ul className="overflow-y-auto flex-1 flex flex-col gap-2 p-3">
-        {RESTAURANTS.map(r => (
+        {allRestaurants.map(r => (
           <RestaurantListItem key={r.id} restaurant={r} />
         ))}
       </ul>

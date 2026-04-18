@@ -2,7 +2,6 @@
 import { useRef } from 'react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
-import { RESTAURANTS } from '@/data/restaurants';
 import { TIER_STYLES } from '@/constants/tierStyles';
 import { MapController } from './MapController';
 import { useAppState } from '@/context/AppContext';
@@ -36,7 +35,7 @@ interface MapViewProps {
 
 export default function MapView({ isVisible }: MapViewProps) {
   const markerRefs = useRef<Map<string, L.Marker>>(new Map());
-  const { selectRestaurant, rankings } = useAppState();
+  const { selectRestaurant, rankings, allRestaurants } = useAppState();
 
   return (
     <MapContainer
@@ -48,7 +47,7 @@ export default function MapView({ isVisible }: MapViewProps) {
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
-      {RESTAURANTS.map(r => {
+      {allRestaurants.map(r => {
         const tier = getTierForRestaurant(r.id, rankings);
         return (
         <Marker
