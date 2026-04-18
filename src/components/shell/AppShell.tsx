@@ -51,7 +51,7 @@ export function AppShell() {
             onClick={() => setSidebarOpen(o => !o)}
             aria-label={sidebarOpen ? 'Liste ausblenden' : 'Liste einblenden'}
             className={[
-              'absolute top-2 z-20 flex items-center justify-center',
+              'absolute top-2 z-[1000] flex items-center justify-center',
               'w-6 h-10 rounded-r-lg bg-white/15 backdrop-blur-md border border-l-0 border-white/20',
               'text-white/70 hover:text-white hover:bg-white/25 transition-all duration-300',
               sidebarOpen ? 'left-72' : 'left-0',
