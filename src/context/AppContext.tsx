@@ -41,6 +41,11 @@ export function AppContextProvider({ children }: { children: ReactNode }) {
     resetRankingsBase(customRestaurants.map((r) => r.id));
   }, [resetRankingsBase, customRestaurants]);
 
+  const addCustomRestaurant = useCallback((r: Restaurant) => {
+    addRestaurant(r);
+    setRankings({ ...rankings, unranked: [...rankings.unranked, r.id] });
+  }, [addRestaurant, rankings, setRankings]);
+
   const selectRestaurant = (id: string | null) => {
     dispatch({ type: 'SELECT', id });
   };
@@ -52,7 +57,7 @@ export function AppContextProvider({ children }: { children: ReactNode }) {
     setRankings,
     resetRankings: resetWithCustom,
     customRestaurants,
-    addCustomRestaurant: addRestaurant,
+    addCustomRestaurant,
     allRestaurants,
   };
 
