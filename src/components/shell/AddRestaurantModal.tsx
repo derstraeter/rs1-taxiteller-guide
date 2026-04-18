@@ -1,5 +1,6 @@
 // src/components/shell/AddRestaurantModal.tsx
 import { useRef, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { Restaurant } from '@/types';
 
 interface AddRestaurantModalProps {
@@ -126,9 +127,9 @@ export function AddRestaurantModal({ onAdd, onClose }: AddRestaurantModalProps) 
     }
   };
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 backdrop-blur-sm"
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
@@ -246,6 +247,7 @@ export function AddRestaurantModal({ onAdd, onClose }: AddRestaurantModalProps) 
           </button>
         </form>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
