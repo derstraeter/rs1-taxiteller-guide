@@ -6,9 +6,10 @@ import { useAppState } from '@/context/AppContext';
 interface RestaurantCardProps {
   id: string;
   isOverlay?: boolean;
+  fill?: boolean;
 }
 
-export function RestaurantCard({ id, isOverlay }: RestaurantCardProps) {
+export function RestaurantCard({ id, isOverlay, fill }: RestaurantCardProps) {
   const { allRestaurants } = useAppState();
   const restaurant = allRestaurants.find(r => r.id === id);
 
@@ -29,7 +30,7 @@ export function RestaurantCard({ id, isOverlay }: RestaurantCardProps) {
       {...listeners}
       tabIndex={0}
       className={[
-        'w-40 flex-none min-h-16 rounded-xl flex flex-col gap-1 p-3',
+        `${fill ? 'w-full' : 'w-40 flex-none'} min-h-16 rounded-xl flex flex-col gap-1 p-3`,
         'backdrop-blur-md border shadow-md',
         'cursor-grab active:cursor-grabbing transition-all duration-150',
         isDragging && !isOverlay ? 'opacity-30 bg-white/15 border-white/20' : '',
@@ -38,7 +39,7 @@ export function RestaurantCard({ id, isOverlay }: RestaurantCardProps) {
           : 'bg-white/15 border-white/20',
       ].join(' ')}
     >
-      <span className="text-sm font-semibold leading-tight text-white truncate">{restaurant.name}</span>
+      <span className="text-sm font-semibold leading-tight text-white break-words">{restaurant.name}</span>
       <span className="text-xs">
         <span className="text-[#FFA94D]">★</span>
         <span className="text-white/70"> {restaurant.rating}</span>

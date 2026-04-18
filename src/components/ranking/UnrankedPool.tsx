@@ -21,8 +21,8 @@ export function UnrankedPool() {
       <SortableContext items={rankings.unranked} strategy={rectSortingStrategy} id="unranked">
         {rankings.unranked.length === 0
           ? <p ref={setNodeRef} className="text-sm text-white/50 italic py-4 text-center">Alle Restaurants wurden bewertet.</p>
-          : <div ref={setNodeRef} className="flex flex-row flex-wrap gap-2">
-              {rankings.unranked.map(id => <RestaurantCard key={id} id={id} />)}
+          : <div ref={setNodeRef} className="grid grid-cols-2 gap-2">
+              {rankings.unranked.map(id => <RestaurantCard key={id} id={id} fill />)}
             </div>
         }
       </SortableContext>

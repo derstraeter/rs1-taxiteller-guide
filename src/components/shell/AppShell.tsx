@@ -16,6 +16,7 @@ export function AppShell() {
   const [activeTab, setActiveTab] = useState<Tab>('karte');
   const [showModal, setShowModal] = useState(false);
   const [showToast, setShowToast] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(true);
   const { addCustomRestaurant } = useAppState();
 
   const handleAdd = useCallback((restaurant: Restaurant) => {
@@ -32,11 +33,32 @@ export function AppShell() {
         <div
           role="tabpanel"
           aria-hidden={activeTab !== 'karte'}
-          className={activeTab === 'karte' ? 'flex h-full' : 'hidden'}
+          className={activeTab === 'karte' ? 'flex h-full relative' : 'hidden'}
         >
-          <div className="w-72 flex-none overflow-hidden">
-            <RestaurantList />
+          {/* Collapsible sidebar */}
+          <div
+            className={[
+              'flex-none overflow-hidden transition-all duration-300 ease-in-out',
+              sidebarOpen ? 'w-72' : 'w-0',
+            ].join(' ')}
+          >
+            <div className="w-72 h-full">
+              <RestaurantList />
+            </div>
           </div>
+          {/* Toggle button */}
+          <button
+            onClick={() => setSidebarOpen(o => !o)}
+            aria-label={sidebarOpen ? 'Liste ausblenden' : 'Liste einblenden'}
+            className={[
+              'absolute top-2 z-20 flex items-center justify-center',
+              'w-6 h-10 rounded-r-lg bg-white/15 backdrop-blur-md border border-l-0 border-white/20',
+              'text-white/70 hover:text-white hover:bg-white/25 transition-all duration-300',
+              sidebarOpen ? 'left-72' : 'left-0',
+            ].join(' ')}
+          >
+            {sidebarOpen ? '‹' : '›'}
+          </button>
           <div className="flex-1">
             <Suspense fallback={<MapSkeleton />}>
               <MapView isVisible={activeTab === 'karte'} />
