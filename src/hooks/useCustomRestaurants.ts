@@ -35,5 +35,12 @@ export function useCustomRestaurants() {
     }));
   }, [setStored]);
 
-  return { customRestaurants: stored.restaurants, addRestaurant };
+  const removeRestaurant = useCallback((id: string) => {
+    setStored((prev) => ({
+      version: SCHEMA_VERSION,
+      restaurants: prev.restaurants.filter((r) => r.id !== id),
+    }));
+  }, [setStored]);
+
+  return { customRestaurants: stored.restaurants, addRestaurant, removeRestaurant };
 }
